@@ -1,0 +1,659 @@
+local _0x1a01 = loadstring(game:HttpGet("\104\116\116\112\115\58\47\47\103\105\116\104\117\98\46\99\111\109\47\100\97\119\105\100\45\115\99\114\105\112\116\115\47\70\108\117\101\110\116\47\114\101\108\101\97\115\101\115\47\108\97\116\101\115\116\47\100\111\119\110\108\111\97\100\47\109\97\105\110\46\108\117\97"))()
+local _0x1a02 = game:GetService("\80\108\97\121\101\114\115")
+local _0x1a03 = game:GetService("\82\101\112\108\105\99\97\116\101\100\83\116\111\114\97\103\101")
+local _0x1a04 = game:GetService("\72\116\116\112\83\101\114\118\105\99\101")
+local _0x1a05 = game:GetService("\82\117\110\83\101\114\118\105\99\101")
+local _0x1a06 = game:GetService("\85\115\101\114\73\110\112\117\116\83\101\114\118\105\99\101")
+local _0x1a07 = game:GetService("\67\111\110\116\101\110\116\80\114\111\118\105\100\101\114")
+local _0x1a08 = _0x1a02.LocalPlayer
+local _0x1a09 = workspace.CurrentCamera
+
+local _0x1b01 = "\83\117\114\102\72\117\98\67\111\110\102\105\103\115"
+local _0x1b02 = _0x1b01 .. "\47\97\117\116\111\108\111\97\100\46\106\115\111\110"
+
+local _0x1c01 = {
+    Enabled = true, Knife = "\107\117\107\114\105", KnifeSkin = "\118\97\110\105\108\108\97", KnifeWear = "\102\110",
+    Pistol = "\103\108\111\99\107", PistolSkin = "\118\97\110\105\108\108\97", PistolWear = "\102\110",
+    Glove = "\78\111\110\101", Sleeve = "\68\101\102\97\117\108\116", Hand = 1,
+    ThirdPerson = false, ThirdPersonDist = 11, CustomFOV = 90, RainbowCrosshair = false,
+    CinematicOrbit = false, OrbitSpeed = 0.65, OrbitRadius = 11, OrbitAutoSkins = true, OrbitSkinDelay = 2.2,
+    WingsEnabled = false, WingsStyle = "\83\101\114\97\112\104\105\109\32\40\68\117\97\108\32\76\97\121\101\114\41",
+    TrailEnabled = false, AuraEnabled = false,
+    VisualColorR = 0, VisualColorG = 220, VisualColorB = 255,
+    SecondaryColorR = 160, SecondaryColorG = 60, SecondaryColorB = 255,
+    RainbowVisuals = false, NoFireDelay = false, RapidAutoFire = false,
+    StrafeAssist = true, EasyMode = false, Noclip = false, Fly = false,
+    FlySpeed = 1200, AdminBypass = false, AutoCompleteMinTime = 14.0
+}
+
+local function _0x1d01()
+    if writefile and makefolder and isfolder then
+        pcall(function()
+            if not isfolder(_0x1b01) then makefolder(_0x1b01) end
+            writefile(_0x1b02, _0x1a04:JSONEncode(_0x1c01))
+        end)
+    end
+end
+
+local function _0x1d02()
+    if readfile and isfile then
+        pcall(function()
+            if isfile(_0x1b02) then
+                local _0x1d03 = _0x1a04:JSONDecode(readfile(_0x1b02))
+                if type(_0x1d03) == "\116\97\98\108\101" then
+                    for _0x1d04, _0x1d05 in pairs(_0x1d03) do
+                        if _0x1c01[_0x1d04] ~= nil and type(_0x1c01[_0x1d04]) == type(_0x1d05) then
+                            _0x1c01[_0x1d04] = _0x1d05
+                        end
+                    end
+                end
+            end
+        end)
+    end
+end
+_0x1d02()
+
+if _0x1c01.Pistol == "\100\101\97\103\108\101" or _0x1c01.Pistol == "\112\50\53\48" then
+    _0x1c01.Pistol = "\103\108\111\99\107"
+end
+
+local function _0x1e01() return Color3.fromRGB(_0x1c01.VisualColorR, _0x1c01.VisualColorG, _0x1c01.VisualColorB) end
+local function _0x1e02() return Color3.fromRGB(_0x1c01.SecondaryColorR, _0x1c01.SecondaryColorG, _0x1c01.SecondaryColorB) end
+
+local _0x2a01 = { deagle = true, p250 = true }
+local _0x2a02 = { glock = true, usp = true }
+local _0x2a03, _0x2a04, _0x2a05, _0x2a06, _0x2a07, _0x2a08 = {}, {}, {"\103\108\111\99\107", "\117\115\112"}, {"\118\97\110\105\108\108\97"}, { vanilla = true }, {"\78\111\110\101"}
+
+local function _0x2b01(_0x2b02, _0x2b03, _0x2b04)
+    if _0x2a01[_0x2b02:lower()] then return end
+    if not _0x2a03[_0x2b02] then
+        _0x2a03[_0x2b02] = { skins = {"\118\97\110\105\108\108\97"}, wears = {}, _s = { vanilla = true }, _w = {} }
+    end
+    local _0x2b05 = _0x2a03[_0x2b02]
+    if _0x2b03 and not _0x2b05._s[_0x2b03] then
+        _0x2b05._s[_0x2b03] = true
+        table.insert(_0x2b05.skins, _0x2b03)
+    end
+    if _0x2b03 and not _0x2a07[_0x2b03] then
+        _0x2a07[_0x2b03] = true
+        table.insert(_0x2a06, _0x2b03)
+    end
+    if _0x2b04 and not _0x2b05._w[_0x2b04] then
+        _0x2b05._w[_0x2b04] = true
+        table.insert(_0x2b05.wears, _0x2b04)
+    end
+end
+
+for _, _0x2c01 in ipairs(_0x1a03:GetChildren()) do
+    if _0x2c01:IsA("\70\111\108\100\101\114") and (string.find(_0x2c01.Name, "\83\107\105\110") or string.find(_0x2c01.Name, "\87\101\97\114")) then
+        for _, _0x2c02 in ipairs(_0x2c01:GetChildren()) do
+            local _0x2c03 = _0x2c02.Name
+            local _0x2c04 = _0x2c03:lower()
+            if not _0x2a01[_0x2c04] then
+                if _0x2a02[_0x2c04] then
+                    if not table.find(_0x2a05, _0x2c03) then table.insert(_0x2a05, _0x2c03) end
+                else
+                    if not table.find(_0x2a04, _0x2c03) then table.insert(_0x2a04, _0x2c03) end
+                end
+                for _, _0x2c05 in ipairs(_0x2c02:GetChildren()) do
+                    local _0x2c06, _0x2c07 = string.match(_0x2c05.Name, "\94\40\46\43\41\95\40\91\97\45\122\93\91\97\45\122\93\41\36")
+                    if _0x2c06 and _0x2c07 then _0x2b01(_0x2c03, _0x2c06, _0x2c07) else _0x2b01(_0x2c03, _0x2c05.Name, nil) end
+                end
+            end
+        end
+    end
+end
+
+local _0x2d01 = _0x1a03:FindFirstChild("\86\105\101\119\109\111\100\101\108\82\105\103\115") or _0x1a03:FindFirstChild("\86\105\101\119\109\111\100\101\108\68\97\116\97")
+if _0x2d01 then
+    for _, _0x2d02 in ipairs(_0x2d01:GetChildren()) do
+        local _0x2d03 = _0x2d02.Name
+        local _0x2d04 = _0x2d03:lower()
+        if not _0x2a01[_0x2d04] then
+            if _0x2a02[_0x2d04] then
+                if not table.find(_0x2a05, _0x2d03) then table.insert(_0x2a05, _0x2d03) end
+            elseif not string.find(_0x2d04, "\103\108\111\118\101") and not string.find(_0x2d04, "\97\114\109") then
+                if not table.find(_0x2a04, _0x2d03) then table.insert(_0x2a04, _0x2d03) end
+            end
+        end
+    end
+end
+
+table.sort(_0x2a04); table.sort(_0x2a05); table.sort(_0x2a06)
+
+for _, _0x2e01 in ipairs(_0x2a04) do
+    _0x2b01(_0x2e01, "\118\97\110\105\108\108\97", nil)
+    table.sort(_0x2a03[_0x2e01].skins)
+    if #_0x2a03[_0x2e01].wears == 0 then _0x2a03[_0x2e01].wears = {"\102\110", "\109\119", "\102\116", "\119\119", "\98\115"} end
+end
+for _, _0x2e02 in ipairs(_0x2a05) do
+    _0x2b01(_0x2e02, "\118\97\110\105\108\108\97", nil)
+    if #_0x2a03[_0x2e02].skins <= 1 then _0x2a03[_0x2e02].skins = table.clone(_0x2a06) else table.sort(_0x2a03[_0x2e02].skins) end
+    if #_0x2a03[_0x2e02].wears == 0 then _0x2a03[_0x2e02].wears = {"\102\110", "\109\119", "\102\116", "\119\119", "\98\115"} end
+end
+if #_0x2a04 > 0 and not table.find(_0x2a04, _0x1c01.Knife) then _0x1c01.Knife = _0x2a04[1] end
+
+local _0x2f01 = _0x1a03:FindFirstChild("\71\108\111\118\101\115")
+if _0x2f01 then
+    for _, _0x2f02 in ipairs(_0x2f01:GetChildren()) do
+        local _0x2f03 = _0x2f02:FindFirstChild("\83\107\105\110\115")
+        if _0x2f03 then
+            for _, _0x2f04 in ipairs(_0x2f03:GetChildren()) do
+                table.insert(_0x2a08, _0x2f02.Name .. "\47" .. _0x2f04.Name)
+            end
+        end
+    end
+    table.sort(_0x2a08)
+end
+
+task.spawn(function()
+    pcall(function()
+        local _0x2f05 = {}
+        local _0x2f06 = _0x1a03:FindFirstChild("\75\110\105\102\101\83\107\105\110\87\101\97\114\115")
+        if _0x2f06 then
+            for _, _0x2f07 in ipairs(_0x2f06:GetDescendants()) do
+                if _0x2f07:IsA("\83\117\114\102\97\99\101\65\112\112\101\97\114\97\110\99\101") or _0x2f07:IsA("\84\101\120\116\117\114\101") or _0x2f07:IsA("\68\101\99\97\108") then
+                    table.insert(_0x2f05, _0x2f07)
+                end
+            end
+        end
+        if #_0x2f05 > 0 then _0x1a07:PreloadAsync(_0x2f05) end
+    end)
+end)
+
+local _0x3a01 = nil
+local function _0x3a02()
+    if _0x3a01 and type(_0x3a01) == "\116\97\98\108\101" and typeof(rawget(_0x3a01, "\118\101\108\111\99\105\116\121")) == "\86\101\99\116\111\114\51" then return _0x3a01 end
+    if getgc then
+        for _, _0x3a03 in ipairs(getgc(true)) do
+            if type(_0x3a03) == "\116\97\98\108\101" and typeof(rawget(_0x3a03, "\118\101\108\111\99\105\116\121")) == "\86\101\99\116\111\114\51" and typeof(rawget(_0x3a03, "\111\114\105\103\105\110")) == "\86\101\99\116\111\114\51" and type(rawget(_0x3a03, "\99\118")) == "\116\97\98\108\101" then
+                _0x3a01 = _0x3a03
+                return _0x3a03
+            end
+        end
+    end
+    return nil
+end
+
+local _0x3b01 = false
+local function _0x3b02(_0x3b03)
+    if not _0x1c01.Enabled or _0x3b01 then return end
+    _0x3b01 = true
+
+    local _0x3b04, _0x3b05 = {}, {}
+    pcall(function() _0x3b04 = _0x1a04:JSONDecode(_0x1a08:GetAttribute("\75\110\105\102\101\83\107\105\110\115") or "\123\125") end)
+    pcall(function() _0x3b05 = _0x1a04:JSONDecode(_0x1a08:GetAttribute("\75\110\105\102\101\87\101\97\114\115") or "\123\125") end)
+    if type(_0x3b04) ~= "\116\97\98\108\101" then _0x3b04 = {} end
+    if type(_0x3b05) ~= "\116\97\98\108\101" then _0x3b05 = {} end
+
+    _0x3b04[_0x1c01.Knife] = _0x1c01.KnifeSkin
+    _0x3b04[_0x1c01.Pistol] = _0x1c01.PistolSkin
+    _0x3b05[_0x1c01.Knife] = _0x1c01.KnifeWear
+    _0x3b05[_0x1c01.Pistol] = _0x1c01.PistolWear
+
+    local _0x3b06 = _0x1a04:JSONEncode(_0x3b04)
+    local _0x3b07 = _0x1a04:JSONEncode(_0x3b05)
+    local _0x3b08 = _0x1c01.Glove ~= "\78\111\110\101" and _0x1c01.Glove or nil
+    local _0x3b09 = _0x1c01.Sleeve ~= "\68\101\102\97\117\108\116" and _0x1c01.Sleeve or nil
+
+    if _0x1a08:GetAttribute("\75\110\105\102\101") ~= _0x1c01.Knife then _0x1a08:SetAttribute("\75\110\105\102\101", _0x1c01.Knife) end
+    if _0x1a08:GetAttribute("\80\105\115\116\111\108") ~= _0x1c01.Pistol then _0x1a08:SetAttribute("\80\105\115\116\111\108", _0x1c01.Pistol) end
+    if _0x1a08:GetAttribute("\75\110\105\102\101\83\107\105\110\115") ~= _0x3b06 then _0x1a08:SetAttribute("\75\110\105\102\101\83\107\105\110\115", _0x3b06) end
+    if _0x1a08:GetAttribute("\75\110\105\102\101\87\101\97\114\115") ~= _0x3b07 then _0x1a08:SetAttribute("\75\110\105\102\101\87\101\97\114\115", _0x3b07) end
+    if _0x1a08:GetAttribute("\71\108\111\118\101") ~= _0x3b08 then _0x1a08:SetAttribute("\71\108\111\118\101", _0x3b08) end
+    if _0x1a08:GetAttribute("\83\108\101\101\118\101") ~= _0x3b09 then _0x1a08:SetAttribute("\83\108\101\101\118\101", _0x3b09) end
+    if _0x1a08:GetAttribute("\75\110\105\102\101\72\97\110\100") ~= _0x1c01.Hand then _0x1a08:SetAttribute("\75\110\105\102\101\72\97\110\100", _0x1c01.Hand) end
+
+    if _0x3b03 == "\112\105\115\116\111\108" or _0x3b03 == "\107\110\105\102\101" then
+        pcall(function()
+            local _0x3b10 = _0x1a03:FindFirstChild("\83\117\114\102")
+            local _0x3b11 = _0x3b10 and _0x3b10:FindFirstChild("\87\101\97\112\111\110\115") and require(_0x3b10.Weapons)
+            if _0x3b11 then _0x3b11.select(_0x3b03, true) end
+        end)
+    end
+
+    task.defer(function() _0x3b01 = false end)
+end
+
+for _, _0x3c01 in ipairs({"\75\110\105\102\101", "\80\105\115\116\111\108", "\75\110\105\102\101\83\107\105\110\115", "\75\110\105\102\101\87\101\97\114\115", "\71\108\111\118\101"}) do
+    _0x1a08:GetAttributeChangedSignal(_0x3c01):Connect(function()
+        if _0x1c01.Enabled and not _0x3b01 then
+            task.defer(function() _0x3b02(nil) end)
+        end
+    end)
+end
+
+local function _0x3d01()
+    pcall(function()
+        local _0x3d02 = _0x1a03:FindFirstChild("\83\117\114\102")
+        local _0x3d03 = _0x3d02 and _0x3d02:FindFirstChild("\87\101\97\112\111\110\115") and require(_0x3d02.Weapons)
+        if type(_0x3d03) == "\116\97\98\108\101" then
+            for _0x3d04, _0x3d05 in pairs(_0x3d03) do
+                if type(_0x3d05) == "\110\117\109\98\101\114" and (string.find(_0x3d04:lower(), "\99\111\111\108\100\111\119\110") or string.find(_0x3d04:lower(), "\100\101\108\97\121") or string.find(_0x3d04:lower(), "\114\97\116\101") or string.find(_0x3d04:lower(), "\108\97\115\116")) then
+                    _0x3d03[_0x3d04] = 0
+                end
+            end
+        end
+    end)
+    if getgc then
+        for _, _0x3d06 in ipairs(getgc(true)) do
+            if type(_0x3d06) == "\116\97\98\108\101" and (rawget(_0x3d06, "\105\115\80\105\115\116\111\108") ~= nil or rawget(_0x3d06, "\67\97\110\65\116\116\97\99\107") ~= nil) then
+                if type(rawget(_0x3d06, "\110\101\120\116\65\116\116\97\99\107")) == "\110\117\109\98\101\114" then _0x3d06.nextAttack = 0 end
+                if type(rawget(_0x3d06, "\108\97\115\116\65\116\116\97\99\107")) == "\110\117\109\98\101\114" then _0x3d06.lastAttack = 0 end
+                if type(rawget(_0x3d06, "\108\97\115\116\83\104\111\116")) == "\110\117\109\98\101\114" then _0x3d06.lastShot = 0 end
+                if type(rawget(_0x3d06, "\99\111\111\108\100\111\119\110")) == "\110\117\109\98\101\114" then _0x3d06.cooldown = 0 end
+            end
+        end
+    end
+end
+
+local function _0x3d07()
+    pcall(function()
+        local _0x3d08 = _0x1a03:FindFirstChild("\83\117\114\102")
+        local _0x3d09 = _0x3d08 and _0x3d08:FindFirstChild("\87\101\97\112\111\110\115") and require(_0x3d08.Weapons)
+        local _0x3d10 = _0x3d08 and _0x3d08:FindFirstChild("\67\111\110\102\105\103") and require(_0x3d08.Config)
+        local _0x3d11 = (_0x3d10 and _0x3d10.UNITS_PER_STUD) or 16
+        local _0x3d12 = nil
+        if getgc then
+            for _, _0x3d13 in ipairs(getgc(true)) do
+                if type(_0x3d13) == "\116\97\98\108\101" and rawget(_0x3d13, "\105\115\80\105\115\116\111\108") == true and rawget(_0x3d13, "\109\111\100\101\108") ~= nil then
+                    _0x3d12 = _0x3d13; break
+                end
+            end
+        end
+        if _0x3d09 and _0x3d12 and _0x3d09.fire then
+            _0x3d01()
+            _0x3d09.fire({ viewmodel = _0x3d12, camera = _0x1a09, ups = _0x3d11 })
+        end
+    end)
+end
+
+local _0x4a01 = Instance.new("\70\111\108\100\101\114", _0x1a09)
+_0x4a01.Name = "\83\117\114\102\67\108\105\101\110\116\86\105\115\117\97\108\115"
+local _0x4a02, _0x4a03, _0x4a04, _0x4a05, _0x4a06 = {}, nil, nil, nil, nil
+
+local function _0x4a07(_0x4a08, _0x4a09)
+    local _0x4a10 = Instance.new("\80\97\114\116")
+    _0x4a10.Anchored, _0x4a10.CanCollide, _0x4a10.CanQuery, _0x4a10.CanTouch, _0x4a10.CastShadow = true, false, false, false, false
+    _0x4a10.Material, _0x4a10.Transparency, _0x4a10.Size = Enum.Material.Neon, _0x4a09, _0x4a08
+    Instance.new("\83\112\101\99\105\97\108\77\101\115\104", _0x4a10).MeshType = Enum.MeshType.Wedge
+    _0x4a10.Parent = _0x4a01
+    return _0x4a10
+end
+
+local function _0x4b01()
+    _0x4a01:ClearAllChildren()
+    _0x4a02, _0x4a03, _0x4a06 = {}, nil, nil
+    local _0x4b02 = _0x1a08.Character
+    local _0x4b03 = _0x4b02 and _0x4b02:FindFirstChild("\72\117\109\97\110\111\105\100\82\111\111\116\80\97\114\116")
+    if not _0x4b03 then return end
+    local _0x4b04, _0x4b05 = _0x1e01(), _0x1e02()
+
+    if _0x1c01.WingsEnabled then
+        local _0x4b06 = (_0x1c01.WingsStyle == "\83\101\114\97\112\104\105\109\32\40\68\117\97\108\32\76\97\121\101\114\41") and 5 or 0
+        for _0x4b07 = -1, 1, 2 do
+            for _0x4b08 = 1, 7 do
+                local _0x4b09 = 3.8 - (_0x4b08 * 0.28)
+                table.insert(_0x4a02, { p = _0x4a07(Vector3.new(0.08, 0.38 - (_0x4b08 * 0.02), _0x4b09), 0.15 + (_0x4b08 * 0.03)), s = _0x4b07, i = _0x4b08, t = 7, l = 1, len = _0x4b09 })
+            end
+            for _0x4b08 = 1, _0x4b06 do
+                local _0x4b09 = 2.4 - (_0x4b08 * 0.22)
+                table.insert(_0x4a02, { p = _0x4a07(Vector3.new(0.1, 0.28 - (_0x4b08 * 0.02), _0x4b09), 0.1), s = _0x4b07, i = _0x4b08, t = _0x4b06, l = 2, len = _0x4b09 })
+            end
+        end
+    end
+
+    if _0x1c01.TrailEnabled then
+        _0x4a04 = Instance.new("\65\116\116\97\99\104\109\101\110\116", _0x4b03); _0x4a04.Position = Vector3.new(0, 1.8, 0)
+        _0x4a05 = Instance.new("\65\116\116\97\99\104\109\101\110\116", _0x4b03); _0x4a05.Position = Vector3.new(0, -1.8, 0)
+        _0x4a03 = Instance.new("\84\114\97\105\108", _0x4a01)
+        _0x4a03.Attachment0, _0x4a03.Attachment1, _0x4a03.Lifetime, _0x4a03.MinLength, _0x4a03.FaceCamera, _0x4a03.LightEmission = _0x4a04, _0x4a05, 0.75, 0.05, true, 1
+        _0x4a03.Color = ColorSequence.new({ ColorSequenceKeypoint.new(0, _0x4b04), ColorSequenceKeypoint.new(1, _0x4b05) })
+        _0x4a03.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.1), NumberSequenceKeypoint.new(1, 1) })
+    end
+
+    if _0x1c01.AuraEnabled then
+        local _0x4b10 = Instance.new("\80\97\114\116", _0x4a01)
+        _0x4b10.Anchored, _0x4b10.CanCollide, _0x4b10.CanQuery, _0x4b10.CanTouch, _0x4b10.Transparency, _0x4b10.Size = true, false, false, false, 1, Vector3.new(3.5, 4.5, 3.5)
+        _0x4a06 = Instance.new("\80\97\114\116\105\99\108\101\69\109\105\116\116\101\114", _0x4b10)
+        _0x4a06.Texture, _0x4a06.Color, _0x4a06.LightEmission = "\114\98\120\97\115\115\101\116\105\100\58\47\47\50\52\51\54\54\48\51\54\52", ColorSequence.new(_0x4b04, _0x4b05), 1
+        _0x4a06.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.28), NumberSequenceKeypoint.new(1, 0) })
+        _0x4a06.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.15), NumberSequenceKeypoint.new(1, 1) })
+        _0x4a06.Lifetime, _0x4a06.Rate, _0x4a06.Speed, _0x4a06.SpreadAngle = NumberRange.new(0.6, 1.2), 40, NumberRange.new(1.5, 3.5), Vector2.new(180, 180)
+    end
+end
+
+_0x1a08.CharacterAdded:Connect(function()
+    _0x3a01 = nil
+    task.wait(0.5)
+    _0x3b02(nil)
+    _0x4b01()
+end)
+
+local _0x4c01 = false
+local function _0x4c02()
+    local _0x4c03 = _0x1a03:FindFirstChild("\83\117\114\102")
+    local _0x4c04 = _0x4c03 and _0x4c03:FindFirstChild("\67\111\110\102\105\103") and require(_0x4c03.Config)
+    return (_0x4c04 and _0x4c04.UNITS_PER_STUD) or 16
+end
+
+local function _0x4c05(_0x4c06)
+    local _0x4c07 = _0x3a02()
+    if _0x4c07 then
+        _0x4c07.origin = _0x4c06 * _0x4c02()
+        _0x4c07.velocity = Vector3.new(0, 0, 0)
+    end
+end
+
+local function _0x4c08()
+    if _0x4c01 then _0x4c01 = false; return end
+    local _0x4c09 = workspace:FindFirstChild("\83\117\114\102\77\97\112")
+    local _0x4c10 = _0x3a02()
+    if not _0x4c09 or not _0x4c10 then return end
+    _0x4c01 = true
+    task.spawn(function()
+        local _0x4c11, _0x4c12 = {}, nil
+        for _, _0x4c13 in ipairs(_0x4c09:GetDescendants()) do
+            if _0x4c13:IsA("\66\97\115\101\80\97\114\116") then
+                local _0x4c14 = _0x4c13:GetAttribute("\84\114\105\103\103\101\114")
+                if _0x4c14 == "\83\116\97\103\101" then table.insert(_0x4c11, { n = _0x4c13:GetAttribute("\83\116\97\103\101") or 1, p = _0x4c13 })
+                elseif _0x4c14 == "\70\105\110\105\115\104" then _0x4c12 = _0x4c13 end
+            end
+        end
+        table.sort(_0x4c11, function(_0x4c15, _0x4c16) return _0x4c15.n < _0x4c16.n end)
+        if not _0x4c12 then _0x4c01 = false; return end
+
+        local _0x4c17 = _0x4c11[1] and _0x4c11[1].p
+        if _0x4c17 then
+            _0x4c05(_0x4c17.Position); task.wait(0.2)
+            local _0x4c18 = (math.max(_0x4c17.Size.X, _0x4c17.Size.Z) * 0.5) + 6
+            for _, _0x4c19 in ipairs({ _0x4c17.Position + _0x4c17.CFrame.LookVector * _0x4c18, _0x4c17.Position - _0x4c17.CFrame.LookVector * _0x4c18, _0x4c17.Position + Vector3.new(0, _0x4c17.Size.Y * 0.5 + 5, 0) }) do
+                _0x4c05(_0x4c19); task.wait(0.25)
+                if _0x1a08:GetAttribute("\73\110\82\117\110") == true then break end
+            end
+        end
+        local _0x4c20 = os.clock()
+        if _0x1a08:GetAttribute("\73\110\82\117\110") ~= true then _0x4c01 = false; return end
+
+        local _0x4c21 = _0x4c10.origin / _0x4c02()
+        local _0x4c22 = 2
+        local _0x4c23 = _0x4c20 + (_0x1c01.AutoCompleteMinTime / math.max(1, #_0x4c11))
+        while _0x4c01 and (os.clock() - _0x4c20) < _0x1c01.AutoCompleteMinTime do
+            if _0x4c11[_0x4c22] and os.clock() >= _0x4c23 then
+                _0x4c21 = _0x4c11[_0x4c22].p.Position + Vector3.new(0, 2, 0)
+                _0x4c22 += 1
+                _0x4c23 = os.clock() + (_0x1c01.AutoCompleteMinTime / math.max(1, #_0x4c11))
+            end
+            _0x4c05(_0x4c21 + Vector3.new(math.sin(os.clock() * 6) * 0.5, 0, math.cos(os.clock() * 6) * 0.5))
+            task.wait(0.05)
+        end
+        if _0x4c01 and _0x4c12 then
+            _0x4c05(_0x4c12.Position); task.wait(0.15); _0x4c05(_0x4c12.Position + Vector3.new(0, 0.5, 0))
+        end
+        _0x4c01 = false
+    end)
+end
+
+local _0x5a01 = _0x1a01:CreateWindow({
+    Title = "\83\117\114\102\32\72\117\98\32\124\32\109\97\107\101\32\98\121\32\121\97\114\111\102\97\118",
+    SubTitle = "\121\111\117\116\117\98\101\32\104\116\116\112\115\58\47\47\119\119\119\46\121\111\117\116\117\98\101\46\99\111\109\47\64\121\97\114\111\102\97\118",
+    TabWidth = 145, Size = UDim2.fromOffset(600, 500), Acrylic = true, Theme = "\68\97\114\107", MinimizeKey = Enum.KeyCode.RightShift
+})
+
+local _0x5a02 = {
+    W = _0x5a01:AddTab({ Title = "\87\101\97\112\111\110\115\32\38\32\83\107\105\110\115", Icon = "\115\119\111\114\100" }),
+    G = _0x5a01:AddTab({ Title = "\71\108\111\118\101\115\32\38\32\72\97\110\100\115", Icon = "\104\97\110\100" }),
+    V = _0x5a01:AddTab({ Title = "\86\105\115\117\97\108\115\32\38\32\79\114\98\105\116", Icon = "\101\121\101" }),
+    M = _0x5a01:AddTab({ Title = "\67\111\109\98\97\116\32\38\32\77\111\118\101\109\101\110\116", Icon = "\122\97\112" }),
+    S = _0x5a01:AddTab({ Title = "\83\101\114\118\101\114\32\38\32\85\110\108\111\99\107\115", Icon = "\100\97\116\97\98\97\115\101" }),
+    C = _0x5a01:AddTab({ Title = "\83\101\116\116\105\110\103\115", Icon = "\115\101\116\116\105\110\103\115" })
+}
+
+_0x5a02.W:AddToggle("EnT", { Title = "\69\110\97\98\108\101\32\83\107\105\110\32\67\104\97\110\103\101\114", Default = _0x1c01.Enabled, Callback = function(_0x5b01) _0x1c01.Enabled = _0x5b01; _0x1d01(); if _0x5b01 then _0x3b02(nil) end end })
+_0x5a02.W:AddSection("\75\110\105\102\101\32\76\111\97\100\111\117\116")
+
+local _0x5b02, _0x5b03
+local _0x5b04 = _0x5a02.W:AddDropdown("KnS", {
+    Title = "\75\110\105\102\101\32\77\111\100\101\108", Values = #_0x2a04 > 0 and _0x2a04 or {"\107\117\107\114\105", "\98\117\116\116\101\114\102\108\121"}, Multi = false, Default = _0x1c01.Knife,
+    Callback = function(_0x5b05)
+        _0x1c01.Knife = _0x5b05
+        local _0x5b06 = _0x2a03[_0x5b05]
+        if _0x5b06 then
+            _0x5b02:SetValues(_0x5b06.skins); _0x5b03:SetValues(_0x5b06.wears)
+            if not table.find(_0x5b06.skins, _0x1c01.KnifeSkin) then _0x1c01.KnifeSkin = _0x5b06.skins[1] or "\118\97\110\105\108\108\97"; _0x5b02:SetValue(_0x1c01.KnifeSkin) end
+            if not table.find(_0x5b06.wears, _0x1c01.KnifeWear) then _0x1c01.KnifeWear = _0x5b06.wears[1] or "\102\110"; _0x5b03:SetValue(_0x1c01.KnifeWear) end
+        end
+        _0x1d01(); _0x3b02("\107\110\105\102\101")
+    end
+})
+_0x5b02 = _0x5a02.W:AddDropdown("KnSk", { Title = "\75\110\105\102\101\32\83\107\105\110", Values = _0x2a03[_0x1c01.Knife] and _0x2a03[_0x1c01.Knife].skins or _0x2a06, Multi = false, Default = _0x1c01.KnifeSkin, Callback = function(_0x5b07) _0x1c01.KnifeSkin = _0x5b07; _0x1d01(); _0x3b02(nil) end })
+_0x5b03 = _0x5a02.W:AddDropdown("KnWr", { Title = "\75\110\105\102\101\32\87\101\97\114", Values = _0x2a03[_0x1c01.Knife] and _0x2a03[_0x1c01.Knife].wears or {"\102\110", "\109\119", "\102\116", "\119\119", "\98\115"}, Multi = false, Default = _0x1c01.KnifeWear, Callback = function(_0x5b08) _0x1c01.KnifeWear = _0x5b08; _0x1d01(); _0x3b02(nil) end })
+
+_0x5a02.W:AddSection("\80\105\115\116\111\108\32\76\111\97\100\111\117\116\32\40\71\108\111\99\107\32\38\32\85\83\80\41")
+local _0x5c01, _0x5c02
+local _0x5c03 = _0x5a02.W:AddDropdown("PiS", {
+    Title = "\80\105\115\116\111\108\32\77\111\100\101\108", Values = _0x2a05, Multi = false, Default = _0x1c01.Pistol,
+    Callback = function(_0x5c04)
+        _0x1c01.Pistol = _0x5c04
+        local _0x5c05 = _0x2a03[_0x5c04]
+        if _0x5c05 then
+            _0x5c01:SetValues(_0x5c05.skins); _0x5c02:SetValues(_0x5c05.wears)
+            if not table.find(_0x5c05.skins, _0x1c01.PistolSkin) then _0x1c01.PistolSkin = _0x5c05.skins[1] or "\118\97\110\105\108\108\97"; _0x5c01:SetValue(_0x1c01.PistolSkin) end
+            if not table.find(_0x5c05.wears, _0x1c01.PistolWear) then _0x1c01.PistolWear = _0x5c05.wears[1] or "\102\110"; _0x5c02:SetValue(_0x1c01.PistolWear) end
+        end
+        _0x1d01(); _0x3b02("\112\105\115\116\111\108")
+    end
+})
+_0x5c01 = _0x5a02.W:AddDropdown("PiSk", { Title = "\80\105\115\116\111\108\32\83\107\105\110", Values = _0x2a03[_0x1c01.Pistol] and _0x2a03[_0x1c01.Pistol].skins or _0x2a06, Multi = false, Default = _0x1c01.PistolSkin, Callback = function(_0x5c06) _0x1c01.PistolSkin = _0x5c06; _0x1d01(); _0x3b02(nil) end })
+_0x5c02 = _0x5a02.W:AddDropdown("PiWr", { Title = "\80\105\115\116\111\108\32\87\101\97\114", Values = _0x2a03[_0x1c01.Pistol] and _0x2a03[_0x1c01.Pistol].wears or {"\102\110", "\109\119", "\102\116", "\119\119", "\98\115"}, Multi = false, Default = _0x1c01.PistolWear, Callback = function(_0x5c07) _0x1c01.PistolWear = _0x5c07; _0x1d01(); _0x3b02(nil) end })
+_0x5a02.W:AddButton({ Title = "\69\113\117\105\112\32\80\105\115\116\111\108\32\78\111\119", Callback = function() _0x3b02("\112\105\115\116\111\108") end })
+
+_0x5a02.G:AddDropdown("GlS", { Title = "\71\108\111\118\101\115", Values = _0x2a08, Multi = false, Default = _0x1c01.Glove, Callback = function(_0x5d01) _0x1c01.Glove = _0x5d01; _0x1d01(); _0x3b02(nil) end })
+_0x5a02.G:AddDropdown("SlS", { Title = "\83\108\101\101\118\101\115", Values = {"\68\101\102\97\117\108\116", "\99\116", "\116"}, Multi = false, Default = _0x1c01.Sleeve, Callback = function(_0x5d02) _0x1c01.Sleeve = _0x5d02; _0x1d01(); _0x3b02(nil) end })
+_0x5a02.G:AddDropdown("HnS", { Title = "\86\105\101\119\109\111\100\101\108\32\72\97\110\100", Values = {"\82\105\103\104\116\32\72\97\110\100", "\76\101\102\116\32\72\97\110\100"}, Multi = false, Default = (_0x1c01.Hand == 2) and "\76\101\102\116\32\72\97\110\100" or "\82\105\103\104\116\32\72\97\110\100", Callback = function(_0x5d03) _0x1c01.Hand = (_0x5d03 == "\76\101\102\116\32\72\97\110\100") and 2 or 1; _0x1d01(); _0x3b02(nil) end })
+
+-- TAB 3: VISUALS & CINEMATIC ORBIT
+_0x5a02.V:AddSection("\67\105\110\101\109\97\116\105\99\32\79\114\98\105\116\32\38\32\83\104\111\119\99\97\115\101")
+_0x5a02.V:AddToggle("OrbT", { Title = "\67\105\110\101\109\97\116\105\99\32\67\97\109\101\114\97\32\79\114\98\105\116", Description = "\83\109\111\111\116\104\108\121\32\111\114\98\105\116\115\32\99\97\109\101\114\97\32\97\114\111\117\110\100\32\121\111\117\114\32\99\104\97\114\97\99\116\101\114", Default = _0x1c01.CinematicOrbit, Callback = function(_0x5e01) _0x1c01.CinematicOrbit = _0x5e01; _0x1d01() end })
+_0x5a02.V:AddToggle("OrbSkT", { Title = "\65\117\116\111\45\67\121\99\108\101\32\83\107\105\110\115\32\105\110\32\79\114\98\105\116", Description = "\65\117\116\111\109\97\116\105\99\97\108\108\121\32\99\104\97\110\103\101\115\32\107\110\105\102\101\47\112\105\115\116\111\108\32\115\107\105\110\115\32\119\105\116\104\111\117\116\32\102\114\101\101\122\105\110\103", Default = _0x1c01.OrbitAutoSkins, Callback = function(_0x5e02) _0x1c01.OrbitAutoSkins = _0x5e02; _0x1d01() end })
+_0x5a02.V:AddSlider("OrbSpd", { Title = "\79\114\98\105\116\32\83\112\101\101\100", Default = _0x1c01.OrbitSpeed, Min = 0.1, Max = 3.0, Rounding = 2, Callback = function(_0x5e03) _0x1c01.OrbitSpeed = _0x5e03; _0x1d01() end })
+_0x5a02.V:AddSlider("OrbRad", { Title = "\79\114\98\105\116\32\82\97\100\105\117\115", Default = _0x1c01.OrbitRadius, Min = 5, Max = 25, Rounding = 1, Callback = function(_0x5e04) _0x1c01.OrbitRadius = _0x5e04; _0x1d01() end })
+_0x5a02.V:AddSlider("OrbInt", { Title = "\83\107\105\110\32\83\119\105\116\99\104\32\73\110\116\101\114\118\97\108\32\40\115\101\99\41", Default = _0x1c01.OrbitSkinDelay, Min = 0.5, Max = 10.0, Rounding = 1, Callback = function(_0x5e05) _0x1c01.OrbitSkinDelay = _0x5e05; _0x1d01() end })
+
+_0x5a02.V:AddSection("\67\97\109\101\114\97\32\38\32\69\102\102\101\99\116\115")
+_0x5a02.V:AddToggle("RbCh", { Title = "\82\97\105\110\98\111\119\32\67\114\111\115\115\104\97\105\114", Default = _0x1c01.RainbowCrosshair, Callback = function(_0x5e06) _0x1c01.RainbowCrosshair = _0x5e06; _0x1d01() end })
+_0x5a02.V:AddToggle("TpM", { Title = "\84\104\105\114\100\32\80\101\114\115\111\110\32\77\111\100\101", Default = _0x1c01.ThirdPerson, Callback = function(_0x5e07) _0x1c01.ThirdPerson = _0x5e07; _0x1d01() end })
+_0x5a02.V:AddSlider("TpD", { Title = "\84\104\105\114\100\32\80\101\114\115\111\110\32\68\105\115\116\97\110\99\101", Default = _0x1c01.ThirdPersonDist, Min = 4, Max = 28, Rounding = 1, Callback = function(_0x5e08) _0x1c01.ThirdPersonDist = _0x5e08; _0x1d01() end })
+_0x5a02.V:AddSlider("FovS", { Title = "\70\105\101\108\100\32\111\102\32\86\105\101\119\32\40\70\79\86\41", Default = _0x1c01.CustomFOV, Min = 70, Max = 120, Rounding = 0, Callback = function(_0x5e09) _0x1c01.CustomFOV = _0x5e09; _0x1a08:SetAttribute("\70\105\101\108\100\79\102\86\105\101\119", _0x5e09); _0x1d01() end })
+_0x5a02.V:AddToggle("WgT", { Title = "\69\110\101\114\103\121\32\87\105\110\103\115", Default = _0x1c01.WingsEnabled, Callback = function(_0x5e10) _0x1c01.WingsEnabled = _0x5e10; _0x1d01(); _0x4b01() end })
+_0x5a02.V:AddDropdown("WgSt", { Title = "\87\105\110\103\115\32\83\116\121\108\101", Values = {"\83\101\114\97\112\104\105\109\32\40\68\117\97\108\32\76\97\121\101\114\41", "\67\121\98\101\114\32\40\83\105\110\103\108\101\32\76\97\121\101\114\41"}, Multi = false, Default = _0x1c01.WingsStyle, Callback = function(_0x5e11) _0x1c01.WingsStyle = _0x5e11; _0x1d01(); _0x4b01() end })
+_0x5a02.V:AddToggle("TrT", { Title = "\77\111\116\105\111\110\32\82\105\98\98\111\110\32\84\114\97\105\108", Default = _0x1c01.TrailEnabled, Callback = function(_0x5e12) _0x1c01.TrailEnabled = _0x5e12; _0x1d01(); _0x4b01() end })
+_0x5a02.V:AddToggle("AuT", { Title = "\69\110\101\114\103\121\32\80\97\114\116\105\99\108\101\32\65\117\114\97", Default = _0x1c01.AuraEnabled, Callback = function(_0x5e13) _0x1c01.AuraEnabled = _0x5e13; _0x1d01(); _0x4b01() end })
+_0x5a02.V:AddColorpicker("Col1", { Title = "\80\114\105\109\97\114\121\32\67\111\108\111\114", Default = _0x1e01(), Callback = function(_0x5e14) _0x1c01.VisualColorR = math.round(_0x5e14.R*255); _0x1c01.VisualColorG = math.round(_0x5e14.G*255); _0x1c01.VisualColorB = math.round(_0x5e14.B*255); _0x1d01(); _0x4b01() end })
+_0x5a02.V:AddColorpicker("Col2", { Title = "\83\101\99\111\110\100\97\114\121\32\67\111\108\111\114", Default = _0x1e02(), Callback = function(_0x5e15) _0x1c01.SecondaryColorR = math.round(_0x5e15.R*255); _0x1c01.SecondaryColorG = math.round(_0x5e15.G*255); _0x1c01.SecondaryColorB = math.round(_0x5e15.B*255); _0x1d01(); _0x4b01() end })
+_0x5a02.V:AddToggle("RbV", { Title = "\82\97\105\110\98\111\119\32\82\71\66\32\67\121\99\108\101", Default = _0x1c01.RainbowVisuals, Callback = function(_0x5e16) _0x1c01.RainbowVisuals = _0x5e16; _0x1d01() end })
+
+-- TAB 4: COMBAT & MOVEMENT
+_0x5a02.M:AddSection("\87\101\97\112\111\110\32\70\105\114\101\32\82\97\116\101")
+_0x5a02.M:AddToggle("Nfd", { Title = "\78\111\32\70\105\114\101\32\68\101\108\97\121", Default = _0x1c01.NoFireDelay, Callback = function(_0x5f01) _0x1c01.NoFireDelay = _0x5f01; _0x1d01(); if _0x5f01 then _0x3d01() end end })
+_0x5a02.M:AddToggle("Raf", { Title = "\72\111\108\100\32\76\77\66\32\82\97\112\105\100\32\65\117\116\111\45\70\105\114\101", Default = _0x1c01.RapidAutoFire, Callback = function(_0x5f02) _0x1c01.RapidAutoFire = _0x5f02; _0x1d01() end })
+
+_0x5a02.M:AddSection("\70\108\105\103\104\116\32\38\32\77\111\118\101\109\101\110\116")
+_0x5a02.M:AddToggle("FlT", { Title = "\83\109\111\111\116\104\32\70\108\121", Default = _0x1c01.Fly, Callback = function(_0x5f03) _0x1c01.Fly = _0x5f03; _0x1a08:SetAttribute("\70\108\121", _0x5f03 and true or nil); if _0x5f03 then _0x1a08:SetAttribute("\78\111\99\108\105\112", nil) end; _0x1d01() end })
+_0x5a02.M:AddSlider("FlS", { Title = "\83\109\111\111\116\104\32\70\108\121\32\83\112\101\101\100", Default = _0x1c01.FlySpeed, Min = 200, Max = 6000, Rounding = 0, Callback = function(_0x5f04) _0x1c01.FlySpeed = _0x5f04; _0x1d01() end })
+_0x5a02.M:AddToggle("NcT", { Title = "\78\111\99\108\105\112", Default = _0x1c01.Noclip, Callback = function(_0x5f05) _0x1c01.Noclip = _0x5f05; _0x1a08:SetAttribute("\78\111\99\108\105\112", _0x5f05 and true or nil); if _0x5f05 then _0x1a08:SetAttribute("\70\108\121", nil) end; _0x1d01() end })
+_0x5a02.M:AddToggle("StA", { Title = "\65\117\116\111\32\83\116\114\97\102\101\32\65\115\115\105\115\116", Default = _0x1c01.StrafeAssist, Callback = function(_0x5f06) _0x1c01.StrafeAssist = _0x5f06; _0x1a08:SetAttribute("\83\116\114\97\102\101\65\115\115\105\115\116", _0x5f06 and 1 or 0); _0x1d01() end })
+_0x5a02.M:AddToggle("EzM", { Title = "\69\97\115\121\32\83\117\114\102\32\80\104\121\115\105\99\115", Default = _0x1c01.EasyMode, Callback = function(_0x5f07) _0x1c01.EasyMode = _0x5f07; _0x1a08:SetAttribute("\69\97\115\121\77\111\100\101", _0x5f07 and 1 or 0); _0x1d01() end })
+_0x5a02.M:AddToggle("AdB", { Title = "\85\110\108\111\99\107\32\65\100\109\105\110\32\38\32\84\65\83\32\40\70\51\41", Default = _0x1c01.AdminBypass, Callback = function(_0x5f08) _0x1c01.AdminBypass = _0x5f08; _0x1a08:SetAttribute("\65\100\109\105\110", _0x5f08 and true or nil); _0x1a08:SetAttribute("\65\100\109\105\110\75\101\121\115", _0x5f08 and 1 or 0); _0x1d01() end })
+
+_0x5a02.M:AddSection("\65\117\116\111\32\67\111\109\112\108\101\116\101")
+_0x5a02.M:AddSlider("AcT", { Title = "\84\97\114\103\101\116\32\82\117\110\32\84\105\109\101\32\40\115\101\99\41", Default = _0x1c01.AutoCompleteMinTime, Min = 5, Max = 60, Rounding = 1, Callback = function(_0x5f09) _0x1c01.AutoCompleteMinTime = _0x5f09; _0x1d01() end })
+_0x5a02.M:AddButton({ Title = "\83\116\97\114\116\32\47\32\83\116\111\112\32\65\117\116\111\32\67\111\109\112\108\101\116\101", Callback = _0x4c08 })
+_0x5a02.M:AddInput("StJ", { Title = "\84\101\108\101\112\111\114\116\32\116\111\32\83\116\97\103\101\32\35", Default = "\49", Numeric = true, Finished = true, Callback = function(_0x5f10) local _0x5f11 = tonumber(_0x5f10); local _0x5f12 = _0x1a08:FindFirstChild("\83\117\114\102\77\111\118\101"); if _0x5f11 and _0x5f12 then _0x5f12:Invoke("\115\116\97\103\101", _0x5f11) end end })
+
+-- TAB 5 & 6 (Credits: make by yarofav | youtube https://www.youtube.com/@yarofav)
+_0x5a02.S:AddButton({ Title = "\67\108\97\105\109\32\84\117\116\111\114\105\97\108\32\82\101\119\97\114\100", Callback = function() local _0x5g01 = _0x1a03:FindFirstChild("\80\114\111\103\114\101\115\115"); if _0x5g01 then _0x5g01:FireServer("\116\117\116\111\114\105\97\108") end end })
+_0x5a02.S:AddInput("PrC", { Title = "\82\101\100\101\101\109\32\80\114\111\109\111\32\67\111\100\101", Default = "", Finished = true, Callback = function(_0x5g02) if _0x5g02 and #_0x5g02 > 0 then local _0x5g03 = _0x1a03:FindFirstChild("\67\111\100\101\115\82\101\109\111\116\101"); if _0x5g03 then task.spawn(function() _0x5g03:InvokeServer("\114\101\100\101\101\109", _0x5g02) end) end end end })
+
+_0x5a02.C:AddSection("\67\114\101\100\105\116\115\32\45\32\109\97\107\101\32\98\121\32\121\97\114\111\102\97\118")
+_0x5a02.C:AddParagraph({
+    Title = "\109\97\107\101\32\98\121\32\121\97\114\111\102\97\118",
+    Content = "\121\111\117\116\117\98\101\32\104\116\116\112\115\58\47\47\119\119\119\46\121\111\117\116\117\98\101\46\99\111\109\47\64\121\97\114\111\102\97\118"
+})
+_0x5a02.C:AddButton({
+    Title = "\67\111\112\121\32\89\111\117\84\117\98\101\32\76\105\110\107\32\40\64\121\97\114\111\102\97\118\41",
+    Description = "\104\116\116\112\115\58\47\47\119\119\119\46\121\111\117\116\117\98\101\46\99\111\109\47\64\121\97\114\111\102\97\118",
+    Callback = function()
+        if setclipboard then
+            setclipboard("\104\116\116\112\115\58\47\47\119\119\119\46\121\111\117\116\117\98\101\46\99\111\109\47\64\121\97\114\111\102\97\118")
+            _0x1a01:Notify({
+                Title = "\109\97\107\101\32\98\121\32\121\97\114\111\102\97\118",
+                Content = "\89\111\117\84\117\98\101\32\108\105\110\107\32\99\111\112\105\101\100\33",
+                Duration = 3
+            })
+        end
+    end
+})
+_0x5a02.C:AddButton({ Title = "\83\97\118\101\32\67\111\110\102\105\103\32\77\97\110\117\97\108\108\121", Callback = _0x1d01 })
+
+-- Heartbeat Loop
+local _0x6a01, _0x6a02 = 0, 0
+_0x1a05.Heartbeat:Connect(function(_0x6a03)
+    local _0x6a04 = not _0x5a01.Minimized and _0x5a01.Root and _0x5a01.Root.Parent
+    if not _0x6a04 then
+        if _0x1a08:GetAttribute("\69\120\116\101\114\110\97\108\77\101\110\117") then _0x1a08:SetAttribute("\69\120\116\101\114\110\97\108\77\101\110\117", nil) end
+    else
+        if not _0x1a08:GetAttribute("\69\120\116\101\114\110\97\108\77\101\110\117") then _0x1a08:SetAttribute("\69\120\116\101\114\110\97\108\77\101\110\117", true) end
+        _0x1a06.MouseBehavior = Enum.MouseBehavior.Default; _0x1a06.MouseIconEnabled = true
+    end
+
+    if _0x1c01.CinematicOrbit and _0x1c01.OrbitAutoSkins then
+        _0x6a02 += _0x6a03
+        if _0x6a02 >= _0x1c01.OrbitSkinDelay then
+            _0x6a02 = 0
+            local _0x6a05 = _0x2a03[_0x1c01.Knife]
+            if _0x6a05 and #_0x6a05.skins > 1 then
+                local _0x6a06 = _0x6a05.skins[math.random(1, #_0x6a05.skins)]
+                if _0x6a06 ~= _0x1c01.KnifeSkin then
+                    _0x1c01.KnifeSkin = _0x6a06
+                    _0x5b02:SetValue(_0x6a06)
+                    _0x3b02(nil)
+                end
+            end
+        end
+    end
+
+    if _0x1c01.NoFireDelay then _0x3d01() end
+    if _0x1c01.RapidAutoFire and not _0x6a04 and not _0x1a06:GetFocusedTextBox() and _0x1a06:IsMouseButtonPressed(Enum.UserInputType.MouseButton1) then
+        _0x3d07()
+    end
+
+    if _0x1c01.Fly and _0x1a08:GetAttribute("\70\108\121") == true then
+        local _0x6a07 = _0x3a02()
+        if _0x6a07 and not _0x1a06:GetFocusedTextBox() then
+            local _0x6a08, _0x6a09 = _0x1a09.CFrame, Vector3.zero
+            if _0x1a06:IsKeyDown(Enum.KeyCode.W) then _0x6a09 += _0x6a08.LookVector end
+            if _0x1a06:IsKeyDown(Enum.KeyCode.S) then _0x6a09 -= _0x6a08.LookVector end
+            if _0x1a06:IsKeyDown(Enum.KeyCode.D) then _0x6a09 += _0x6a08.RightVector end
+            if _0x1a06:IsKeyDown(Enum.KeyCode.A) then _0x6a09 -= _0x6a08.RightVector end
+            if _0x1a06:IsKeyDown(Enum.KeyCode.Space) then _0x6a09 += Vector3.new(0, 1, 0) end
+            if _0x1a06:IsKeyDown(Enum.KeyCode.LeftControl) or _0x1a06:IsKeyDown(Enum.KeyCode.C) then _0x6a09 -= Vector3.new(0, 1, 0) end
+            _0x6a07.velocity = _0x6a09.Magnitude > 0 and (_0x6a09.Unit * (_0x1c01.FlySpeed * (_0x1a06:IsKeyDown(Enum.KeyCode.LeftShift) and 2.2 or 1.0))) or Vector3.zero
+        end
+    end
+end)
+
+_0x1a06.InputBegan:Connect(function(_0x6b01, _0x6b02)
+    if not _0x6b02 and _0x6b01.KeyCode == Enum.KeyCode.Insert then _0x5a01:Minimize() end
+    if not _0x6b02 and _0x1c01.NoFireDelay and _0x6b01.UserInputType == Enum.UserInputType.MouseButton1 then _0x3d01() end
+end)
+
+-- RenderStepped: Cinematic Orbit, 3rd Person, Rainbow Crosshair & Wings
+_0x1a05.RenderStepped:Connect(function(_0x6c01)
+    local _0x6c02 = os.clock()
+    local _0x6c03 = _0x1a08.Character
+    local _0x6c04 = _0x6c03 and _0x6c03:FindFirstChild("\72\117\109\97\110\111\105\100\82\111\111\116\80\97\114\116")
+
+    if _0x1c01.AdminBypass and _0x1a08:GetAttribute("\65\100\109\105\110") ~= true then
+        _0x1a08:SetAttribute("\65\100\109\105\110", true); _0x1a08:SetAttribute("\65\100\109\105\110\75\101\121\115", 1)
+    end
+    _0x1a09.FieldOfView = _0x1c01.CustomFOV
+
+    if _0x1c01.RainbowCrosshair then
+        local _0x6c05 = _0x1a08:FindFirstChild("\80\108\97\121\101\114\71\117\105")
+        local _0x6c06 = _0x6c05 and _0x6c05:FindFirstChild("\83\117\114\102\67\114\111\115\115\104\97\105\114")
+        if _0x6c06 then
+            local _0x6c07 = Color3.fromHSV((_0x6c02 * 0.35) % 1, 0.9, 1)
+            for _, _0x6c08 in ipairs(_0x6c06:GetDescendants()) do
+                if _0x6c08:IsA("\70\114\97\109\101") and _0x6c08.BackgroundTransparency < 1 then _0x6c08.BackgroundColor3 = _0x6c07
+                elseif _0x6c08:IsA("\73\109\97\103\101\76\97\98\101\108") and _0x6c08.ImageTransparency < 1 then _0x6c08.ImageColor3 = _0x6c07 end
+            end
+        end
+    end
+
+    if (_0x1c01.CinematicOrbit or _0x1c01.ThirdPerson) and _0x6c03 and _0x6c04 then
+        for _, _0x6c09 in ipairs(_0x6c03:GetDescendants()) do
+            if (_0x6c09:IsA("\66\97\115\101\80\97\114\116") and _0x6c09.Name ~= "\72\117\109\97\110\111\105\100\82\111\111\116\80\97\114\116") or _0x6c09:IsA("\68\101\99\97\108") or _0x6c09:IsA("\84\101\120\116\117\114\101") then
+                _0x6c09.LocalTransparencyModifier = 0
+            end
+        end
+        for _, _0x6c10 in ipairs(_0x1a09:GetChildren()) do
+            if _0x6c10:IsA("\77\111\100\101\108") and _0x6c10.Name ~= "\83\117\114\102\67\108\105\101\110\116\86\105\115\117\97\108\115" then
+                for _, _0x6c11 in ipairs(_0x6c10:GetDescendants()) do
+                    if _0x6c11:IsA("\66\97\115\101\80\97\114\116") then _0x6c11.LocalTransparencyModifier = 1 end
+                end
+            end
+        end
+
+        local _0x6c12 = _0x6c04.Position + Vector3.new(0, 1.5, 0)
+        local _0x6c13 = RaycastParams.new()
+        _0x6c13.FilterType = Enum.RaycastFilterType.Exclude
+        _0x6c13.FilterDescendantsInstances = {_0x6c03, _0x1a09}
+
+        if _0x1c01.CinematicOrbit then
+            _0x6a01 = (_0x6a01 + _0x6c01 * _0x1c01.OrbitSpeed) % (math.pi * 2)
+            local _0x6c14 = math.sin(_0x6a01 * 2) * 2.2 + 2.5
+            local _0x6c15 = Vector3.new(math.cos(_0x6a01) * _0x1c01.OrbitRadius, _0x6c14, math.sin(_0x6a01) * _0x1c01.OrbitRadius)
+            local _0x6c16 = workspace:Raycast(_0x6c12, _0x6c15, _0x6c13)
+            local _0x6c17 = _0x6c16 and (_0x6c16.Position - _0x6c15.Unit * 0.7) or (_0x6c12 + _0x6c15)
+            _0x1a09.CFrame = CFrame.lookAt(_0x6c17, _0x6c12)
+        else
+            local _0x6c18 = _0x1a09.CFrame.LookVector
+            local _0x6c19 = -_0x6c18 * _0x1c01.ThirdPersonDist
+            local _0x6c20 = workspace:Raycast(_0x6c12, _0x6c19, _0x6c13)
+            local _0x6c21 = _0x6c20 and (_0x6c20.Position + _0x6c18 * 0.6) or (_0x6c12 + _0x6c19)
+            _0x1a09.CFrame = CFrame.lookAt(_0x6c21, _0x6c21 + _0x6c18)
+        end
+    end
+
+    if _0x6c04 then
+        local _0x6c22, _0x6c23 = _0x1e01(), _0x1e02()
+        if _0x1c01.RainbowVisuals then
+            _0x6c22 = Color3.fromHSV((_0x6c02 * 0.22) % 1, 0.85, 1)
+            _0x6c23 = Color3.fromHSV(((_0x6c02 * 0.22) + 0.15) % 1, 0.9, 1)
+        end
+        if _0x1c01.WingsEnabled and #_0x4a02 > 0 then
+            for _, _0x6c24 in ipairs(_0x4a02) do
+                local _0x6c25 = (_0x6c24.i - 1) / math.max(1, _0x6c24.t - 1)
+                local _0x6c26 = math.sin(_0x6c02 * 4.2 - _0x6c25 * 1.1) * 0.32
+                local _0x6c27 = math.rad(28 + _0x6c25 * 48) + _0x6c26
+                local _0x6c28 = math.rad(18 - _0x6c25 * 55)
+                local _0x6c29 = _0x6c24.s * math.rad(12 + _0x6c25 * 18)
+                _0x6c24.p.CFrame = _0x6c04.CFrame * CFrame.new(_0x6c24.s * (0.35 + _0x6c25 * 0.45), (_0x6c24.l == 1) and (0.85 - _0x6c25 * 1.35) or (0.65 - _0x6c25 * 0.95), (_0x6c24.l == 1) and 0.65 or 0.52) * CFrame.Angles(0, _0x6c24.s * _0x6c27, _0x6c29) * CFrame.Angles(_0x6c28, 0, 0) * CFrame.new(0, 0, _0x6c24.len * 0.5)
+                _0x6c24.p.Color = (_0x6c24.l == 1) and _0x6c22 or _0x6c23
+            end
+        end
+        if _0x1c01.TrailEnabled and _0x4a03 then _0x4a03.Color = ColorSequence.new(_0x6c22, _0x6c23) end
+        if _0x1c01.AuraEnabled and _0x4a06 and _0x4a06.Parent then _0x4a06.Parent.CFrame = _0x6c04.CFrame; _0x4a06.Color = ColorSequence.new(_0x6c22, _0x6c23) end
+    end
+end)
+
+_0x1a08:SetAttribute("\83\116\114\97\102\101\65\115\115\105\115\116", _0x1c01.StrafeAssist and 1 or 0)
+_0x1a08:SetAttribute("\69\97\115\121\77\111\100\101", _0x1c01.EasyMode and 1 or 0)
+_0x1a08:SetAttribute("\70\105\101\108\100\79\102\86\105\101\119", _0x1c01.CustomFOV)
+if _0x1c01.Fly then _0x1a08:SetAttribute("\70\108\121", true) end
+if _0x1c01.Noclip then _0x1a08:SetAttribute("\78\111\99\108\105\112", true) end
+
+_0x5a01:SelectTab(1)
+_0x3b02(nil)
+_0x4b01()
